@@ -1,0 +1,5 @@
+(()=>{const input=document.getElementById('search'), chips=[...document.querySelectorAll('.categoryChip')], sections=[...document.querySelectorAll('.printedCategory')], no=document.getElementById('noMatches');let active='all';
+function render(){const terms=input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);let total=0;for(const s of sections){let count=0;for(const i of s.querySelectorAll('.printedItem')){const ok=(active==='all'||s.dataset.groupNumber===active)&&terms.every(t=>i.dataset.search.includes(t));i.hidden=!ok;if(ok)count++;}s.hidden=!count;total+=count;const badge=s.querySelector('.sectionCount');badge.textContent=count+(count===1?' option':' options');}no.hidden=total!==0;}
+for(const b of chips)b.onclick=()=>{active=b.dataset.group;for(const c of chips)c.setAttribute('aria-pressed',String(c===b));render();};input.addEventListener('input',render);
+if('serviceWorker'in navigator)navigator.serviceWorker.getRegistration('/').then(r=>r?.update().catch(()=>{})).catch(()=>{});
+})();

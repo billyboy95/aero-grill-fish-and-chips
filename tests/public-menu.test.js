@@ -5,9 +5,10 @@ const root=fs.readFileSync('index.html','utf8');
 const demo=fs.readFileSync('demo/index.html','utf8');
 test('public menu has 122 unique entries and never invents an unreadable price',()=>{
  assert.equal((root.match(/class="printedItem(?: hasPhoto)?"/g)||[]).length,122);
- assert.equal((root.match(/<strong>Ask in store<\/strong>/g)||[]).length,8);
- assert.match(root,/Combo 1: Fish &amp; chips<\/h4><\/div><strong>R48<\/strong>/);
- assert.match(root,/Online ordering is not yet available/);
+ assert.equal((root.match(/<strong class="dishPrice">Ask in store<\/strong>/g)||[]).length,8);
+ assert.match(root,/data-basket-add="1000"/);
+ assert.match(root,/class="dishPrice">R48<\/strong>/);
+ assert.match(root,/online checkout is not available yet/);
  assert.match(root,/tel:\+27104120234/);
 });
 test('customer routes do not contain staff or AI OS views',()=>{
@@ -37,7 +38,8 @@ test('printed layout crops only the actual food photos and preserves ordering co
    assert.doesNotMatch(h,/\/assets\/printed-menu\/|\/assets\/menu-art\//);
    assert.match(h,/Combo 15/);
  }
- assert.equal((root.match(/class="menuSheet"/g)||[]).length,4);
+ assert.equal((root.match(/class="printedCategory"/g)||[]).length,13);
+ assert.equal((root.match(/data-basket-add=/g)||[]).length,114);
  assert.match(demo,/function add\(id\)/);
  assert.match(demo,/function change\(id,d\)/);
 });
