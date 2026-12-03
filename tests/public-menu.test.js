@@ -20,10 +20,19 @@ test('customer routes do not contain staff or AI OS views',()=>{
  assert.equal(rows.length,122);
  assert.equal(rows.filter(r=>r.available).length,114);
  assert.equal(rows.filter(r=>!r.available&&r.price_cents===null).length,8);
- assert.equal(new Set(rows.map(r=>r.image_url)).size,122);
- assert.equal(new Set(rows.map(r=>fs.readFileSync('.'+r.image_url,'utf8'))).size,122);
- assert.ok(rows.every(r=>root.includes(r.image_url)));
+ assert.ok(rows.every(r=>!r.image_url));
  assert.equal(rows.filter(r=>r.name.startsWith('Small Vienna')).length,1);
  assert.equal(rows.filter(r=>r.name.toLowerCase().startsWith('half chicken & chips')).length,1);
  assert.doesNotMatch(demo,/three listed chicken prices/i);
+});
+
+test('both customer pages show actual menu photos, without drawings',()=>{
+ for(const h of [root,demo]){
+  assert.doesNotMatch(h,/\/assets\/menu-art\//);
+  assert.equal((h.match(/class="menuPhotoFrame"/g)||[]).length,4);
+  for(const x of ['combos.jpg','hake-chips-sides.jpg','burgers-kids-sandwiches.jpg','chicken-kotas-grill.jpg','chicken-kotas-grill-alternate.webp']){
+   assert.ok(h.includes('/assets/printed-menu/'+x));
+   assert.ok(fs.statSync('assets/printed-menu/'+x).size>200000);
+  }
+ }
 });
